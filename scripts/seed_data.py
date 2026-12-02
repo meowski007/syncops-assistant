@@ -143,7 +143,9 @@ def seed_database(db_path: str | Path | None = None, reset: bool = False) -> dic
                 conn.execute(f"DELETE FROM {table}")
             conn.commit()
 
-        now = datetime.now(timezone.utc)
+        # Anchor to the start of the current UTC day so daily buckets (and the
+        # forecasting backtest) are identical no matter what time the seed runs.
+        now = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
         
         # 1. Generate Customers (300 deterministic customers)
         customers = []
