@@ -13,28 +13,28 @@
 ---
 
 ### 2. Target 1: Daily Sync Failure Rate (%)
-- **Selected Champion Model:** `exponential_smoothing`
-- **Historical Data Points:** 8 daily observations.
-- **Last Observed Failure Rate:** 5.21%
+- **Selected Champion Model:** `naive`
+- **Historical Data Points:** 7 daily observations.
+- **Last Observed Failure Rate:** 4.90%
 
 | Model Architecture | MAE (Lower is better) | RMSE | sMAPE (%) | Evaluated Splits |
 | :--- | :--- | :--- | :--- | :--- |
-| `naive` | 1.098 | 1.407 | 19.52% | 6 pts |
-| `seasonal_naive` | 1.098 | 1.407 | 19.52% | 6 pts |
-| `exponential_smoothing` ⭐ (Selected) | 0.968 | 1.068 | 16.10% | 6 pts |
+| `naive` ⭐ (Selected) | 1.250 | 1.672 | 21.44% | 3 pts |
+| `seasonal_naive` | 1.250 | 1.672 | 21.44% | 3 pts |
+| `exponential_smoothing` | 1.406 | 1.569 | 23.07% | 3 pts |
 
 ---
 
 ### 3. Target 2: Daily Incident Volume (Incidents / Day)
 - **Selected Champion Model:** `naive`
-- **Historical Data Points:** 6 daily observations.
-- **Last Observed Incident Volume:** 1.0
+- **Historical Data Points:** 5 daily observations.
+- **Last Observed Incident Volume:** 2.0
 
 | Model Architecture | MAE | RMSE | sMAPE (%) | Evaluated Splits |
 | :--- | :--- | :--- | :--- | :--- |
-| `naive` ⭐ (Selected) | 1.000 | 1.000 | 200.00% | 3 pts |
-| `seasonal_naive` | 1.000 | 1.000 | 200.00% | 3 pts |
-| `exponential_smoothing` | 1.833 | 1.878 | 200.00% | 3 pts |
+| `naive` ⭐ (Selected) | 0.667 | 0.816 | 88.89% | 3 pts |
+| `seasonal_naive` | 0.667 | 0.816 | 88.89% | 3 pts |
+| `exponential_smoothing` | N/A | N/A | N/A | Exponential Smoothing requires at least 3 historical points. |
 
 ---
 
