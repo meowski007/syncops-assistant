@@ -253,16 +253,18 @@ The forecasting subsystem ([forecasting/](forecasting/)) projects future daily f
 - Models tested: **Holt-Winters Exponential Smoothing**, **Seasonal Naive (7-day lag)**, and **Naive Baseline (last observed value)**.
 - Full evaluation details are documented in [reports/forecasting/forecast_evaluation_report.md](reports/forecasting/forecast_evaluation_report.md).
 
-### Actual Evaluation Results:
+### Actual Evaluation Results (reproducible: the seed is anchored to the start of the UTC day):
 
 | Target Metric | Model Candidate | Walk-Forward MAE | Walk-Forward RMSE | Walk-Forward sMAPE | Champion Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Daily Failure Rate (%)** | **Holt-Winters Exp Smoothing** | **0.968** | **1.218** | **9.60%** | **CHAMPION** (Outperformed Seasonal Naive by 19%) |
-| Daily Failure Rate (%) | Seasonal Naive (7-Day) | 1.196 | 1.488 | 11.83% | Baseline |
-| Daily Failure Rate (%) | Naive (Last Value) | 1.348 | 1.621 | 13.35% | Baseline |
-| **Daily Incident Volume** | **Naive (Last Value)** | **1.000** | **1.155** | **66.67%** | **CHAMPION** (Best on sparse integer events) |
-| Daily Incident Volume | Holt-Winters Exp Smoothing | 1.050 | 1.250 | 70.00% | Baseline |
-| Daily Incident Volume | Seasonal Naive (7-Day) | 1.333 | 1.528 | 80.00% | Baseline |
+| **Daily Failure Rate (%)** | **Naive (Last Value)** | **1.250** | **1.672** | **21.44%** | **CHAMPION** (tied with Seasonal Naive) |
+| Daily Failure Rate (%) | Seasonal Naive (7-Day) | 1.250 | 1.672 | 21.44% | Baseline |
+| Daily Failure Rate (%) | Holt-Winters Exp Smoothing | 1.406 | 1.569 | 23.07% | Baseline |
+| **Daily Incident Volume** | **Naive (Last Value)** | **0.667** | **0.816** | **88.89%** | **CHAMPION** |
+| Daily Incident Volume | Seasonal Naive (7-Day) | 0.667 | 0.816 | 88.89% | Baseline |
+| Daily Incident Volume | Holt-Winters Exp Smoothing | N/A | N/A | N/A | Needs at least 3 points per fold |
+
+> **What this shows:** with only 7 days of synthetic history (3 walk-forward splits), the simple baselines win and Holt-Winters does not. An earlier version of this README reported Holt-Winters beating the seasonal baseline by 19%; that result depended on the time of day the seed ran (`datetime.now()` shifted the daily buckets) and was not reproducible. The pipeline therefore selects the champion automatically on each run instead of assuming one. A longer history would be needed for a meaningful Holt-Winters comparison.
 
 - **Empirical Prediction Intervals:** Prediction bounds are calculated from model residual standard error ($\sigma_e \cdot z \cdot \sqrt{h}$) ensuring intervals widen realistically with the forecast horizon while guaranteeing $\text{lower\_bound} \le \text{point\_forecast} \le \text{upper\_bound}$.
 - **Drift Monitoring:** Residual tracking alerts SRE operators when consecutive prediction errors exceed $2.5\times$ baseline MAE.
@@ -344,7 +346,7 @@ Use this section to articulate your design choices, trade-offs, and reliability 
 ### Q2: "How do you avoid lookahead bias and temporal leakage in your time-series forecasting?"
 > **Answer:** "Standard k-fold cross-validation is invalid for time-series because it trains on future observations to predict past ones. We built a strict chronological walk-forward validator (rolling origin).
 >
-> For each test fold $t$, the model is fitted strictly on observations $[1, t-1]$ and predicts $[t, t+h-1]$. Furthermore, prediction intervals are computed from in-sample residual variance $\sigma_e \cdot z \cdot \sqrt{h}$, ensuring uncertainty expands realistically as the horizon extends into the future. On our daily sync failure rate metric, Holt-Winters Exponential Smoothing achieved a backtested MAE of 0.968, beating the 7-day seasonal naive baseline by 19%."
+> For each test fold $t$, the model is fitted strictly on observations $[1, t-1]$ and predicts $[t, t+h-1]$. Furthermore, prediction intervals are computed from in-sample residual variance $\sigma_e \cdot z \cdot \sqrt{h}$, ensuring uncertainty expands realistically as the horizon extends into the future. On only 7 days of synthetic history the simple naive baseline won (MAE 1.25 vs 1.41 for Holt-Winters), so the pipeline picks the champion automatically each run rather than hard-coding a model. I also found and fixed a reproducibility bug: the seed used the current time, which shifted daily buckets and had produced an earlier, unrepeatable Holt-Winters win."
 
 ### Q3: "Why did you choose TF-IDF with cosine similarity for RAG rather than a heavy remote embedding model?"
 > **Answer:** "In an SRE operational context, precision on exact technical tokens — such as error codes `AUTH_EXPIRED`, `PAYLOAD_TIMEOUT`, or CLI flags like `--max-connections` — is critical. Dense neural embeddings often cluster distinct error codes together because they appear in similar sentence contexts.
