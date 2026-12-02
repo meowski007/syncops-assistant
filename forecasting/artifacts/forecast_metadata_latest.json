@@ -1,129 +1,125 @@
 {
-  "version": "v_20261023_194834",
-  "created_at": "2026-10-23T19:48:34.570912+00:00",
+  "version": "v_20261202_191002",
+  "created_at": "2026-12-02T19:10:02.865043+00:00",
   "horizon_days": 3,
   "failure_rate": {
-    "selected_model": "exponential_smoothing",
+    "selected_model": "naive",
     "validation_metrics": {
-      "mae": 0.968,
-      "rmse": 1.068,
-      "smape": 16.1,
-      "evaluated_points": 6,
-      "origins_count": 2,
+      "mae": 1.25,
+      "rmse": 1.672,
+      "smape": 21.44,
+      "evaluated_points": 3,
+      "origins_count": 1,
       "horizon": 3,
-      "eval_window_start": "2026-10-19",
-      "eval_window_end": "2026-10-22"
+      "eval_window_start": "2026-11-29",
+      "eval_window_end": "2026-12-01"
     },
     "all_models_compared": {
       "naive": {
-        "mae": 1.098,
-        "rmse": 1.407,
-        "smape": 19.52,
-        "evaluated_points": 6,
-        "origins_count": 2,
+        "mae": 1.25,
+        "rmse": 1.672,
+        "smape": 21.44,
+        "evaluated_points": 3,
+        "origins_count": 1,
         "horizon": 3,
-        "eval_window_start": "2026-10-19",
-        "eval_window_end": "2026-10-22"
+        "eval_window_start": "2026-11-29",
+        "eval_window_end": "2026-12-01"
       },
       "seasonal_naive": {
-        "mae": 1.098,
-        "rmse": 1.407,
-        "smape": 19.52,
-        "evaluated_points": 6,
-        "origins_count": 2,
+        "mae": 1.25,
+        "rmse": 1.672,
+        "smape": 21.44,
+        "evaluated_points": 3,
+        "origins_count": 1,
         "horizon": 3,
-        "eval_window_start": "2026-10-19",
-        "eval_window_end": "2026-10-22"
+        "eval_window_start": "2026-11-29",
+        "eval_window_end": "2026-12-01"
       },
       "exponential_smoothing": {
-        "mae": 0.968,
-        "rmse": 1.068,
-        "smape": 16.1,
-        "evaluated_points": 6,
-        "origins_count": 2,
+        "mae": 1.406,
+        "rmse": 1.569,
+        "smape": 23.07,
+        "evaluated_points": 3,
+        "origins_count": 1,
         "horizon": 3,
-        "eval_window_start": "2026-10-19",
-        "eval_window_end": "2026-10-22"
+        "eval_window_start": "2026-11-29",
+        "eval_window_end": "2026-12-01"
       }
     },
-    "training_history_length": 8,
-    "last_observed_value": 5.21,
+    "training_history_length": 7,
+    "last_observed_value": 4.9,
     "forecast_point": [
-      6.57,
-      6.98,
-      7.39
+      4.9,
+      4.9,
+      4.9
     ],
     "forecast_lower": [
-      5.42,
-      5.36,
-      5.4
+      0.99,
+      0.0,
+      0.0
     ],
     "forecast_upper": [
-      8.07,
-      9.1,
-      9.99
+      8.81,
+      10.44,
+      11.68
     ]
   },
   "incident_volume": {
     "selected_model": "naive",
     "validation_metrics": {
-      "mae": 1.0,
-      "rmse": 1.0,
-      "smape": 200.0,
+      "mae": 0.667,
+      "rmse": 0.816,
+      "smape": 88.89,
       "evaluated_points": 3,
       "origins_count": 1,
       "horizon": 3,
-      "eval_window_start": "2026-10-20",
-      "eval_window_end": "2026-10-22"
+      "eval_window_start": "2026-11-29",
+      "eval_window_end": "2026-12-01"
     },
     "all_models_compared": {
       "naive": {
-        "mae": 1.0,
-        "rmse": 1.0,
-        "smape": 200.0,
+        "mae": 0.667,
+        "rmse": 0.816,
+        "smape": 88.89,
         "evaluated_points": 3,
         "origins_count": 1,
         "horizon": 3,
-        "eval_window_start": "2026-10-20",
-        "eval_window_end": "2026-10-22"
+        "eval_window_start": "2026-11-29",
+        "eval_window_end": "2026-12-01"
       },
       "seasonal_naive": {
-        "mae": 1.0,
-        "rmse": 1.0,
-        "smape": 200.0,
+        "mae": 0.667,
+        "rmse": 0.816,
+        "smape": 88.89,
         "evaluated_points": 3,
         "origins_count": 1,
         "horizon": 3,
-        "eval_window_start": "2026-10-20",
-        "eval_window_end": "2026-10-22"
+        "eval_window_start": "2026-11-29",
+        "eval_window_end": "2026-12-01"
       },
       "exponential_smoothing": {
-        "mae": 1.833,
-        "rmse": 1.878,
-        "smape": 200.0,
-        "evaluated_points": 3,
-        "origins_count": 1,
-        "horizon": 3,
-        "eval_window_start": "2026-10-20",
-        "eval_window_end": "2026-10-22"
+        "error": "Exponential Smoothing requires at least 3 historical points.",
+        "mae": 999.0,
+        "rmse": 999.0,
+        "smape": 999.0
       }
     },
-    "training_history_length": 6,
-    "last_observed_value": 1.0,
+    "training_history_length": 5,
+    "last_observed_value": 2.0,
     "forecast_point": [
-      1.0,
-      1.0,
-      1.0
+      2.0,
+      2.0,
+      2.0
     ],
     "forecast_lower": [
-      0.1,
+      0.37,
       0.0,
       0.0
     ],
     "forecast_upper": [
-      1.9,
-      2.27,
-      2.56
+      3.63,
+      4.3,
+      4.81
     ]
   },
   "disclosure": "SYNTHETIC_DATA_METHODOLOGY_DEMONSTRATION"
